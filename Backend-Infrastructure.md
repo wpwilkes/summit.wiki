@@ -1,5 +1,7 @@
 The backend of summit aims to serve responses to requests received from the frontend of summit. The main components of the backend's infrastructure are listed below. The main files are listed below as well.
 
+## Overview 
+
 ### Technology Stack
 
 * Docker
@@ -13,15 +15,17 @@ The backend of summit aims to serve responses to requests received from the fron
 * app.ts — Express application configuration
 * server.ts — Server initialization and startup
 
-## Docker 
+## Components
+
+### Docker 
 
 Docker provides a consistent development environment for all. With this, we avoid the issue of 'it works on my machine'. The main components are two containers: one for the Node.js server, and one for the PostgreSQL database. The network configuration for these can be found in the repository's `compose.yaml` file. In addition, several environment variables are required for a successful execution. Please ensure a `.env` file is present in your root directory; the simplest approach is to copy the `.env.example` in the repository root. To run the containerized backend, please execute `docker compose up --build -d`. To tear down the backend please run `docker compose down -v`.
 
-## PostgreSQL
+### PostgreSQL
 
 Given the relational nature of our data, we have chosen to utilize PostgreSQL for our database. The database schema is simple and contains only a few tables.
 
-### Database Schema
+#### Database Schema
 
 | Model | Table | Description |
 |---|---|---|
@@ -30,7 +34,7 @@ Given the relational nature of our data, we have chosen to utilize PostgreSQL fo
 | `Comment` | `comments` | Stores comments associated with posts and users. |
 | `Summary` | `summaries` | Stores generated post summaries and the number of comments summarized. |
 
-### Fields
+#### Fields
 
 | Model | Field | Type | Constraints / Description |
 |---|---|---|---|
@@ -57,14 +61,14 @@ Given the relational nature of our data, we have chosen to utilize PostgreSQL fo
 | | `summary` | String | Summary text |
 | | `createdAt` | DateTime | Defaults to current timestamp |
 
-## Prisma ORM
+### Prisma ORM
 
 The backend uses Prisma ORM to manage interactions between the server application and the PostgreSQL database. Prisma provides an interface for performing database operations without requiring developers to write SQL queries directly.
 
 <img width="1474" height="564" alt="image" src="https://github.com/user-attachments/assets/ff536241-b1d8-4e56-b63f-eef4e96f18bd" />
 
 
-## zod
+### zod
 
 The backend uses Zod to validate HTTP request data before passing it to application controllers and services. This provides runtime type safety and prevents malformed or unexpected data from reaching the application's business logic.
 
