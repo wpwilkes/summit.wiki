@@ -67,6 +67,45 @@ The backend uses Prisma ORM to manage interactions between the server applicatio
 
 <img width="1474" height="564" alt="image" src="https://github.com/user-attachments/assets/ff536241-b1d8-4e56-b63f-eef4e96f18bd" />
 
+#### Prisma Schema
+
+| Model | Field | Type | Description |
+|---|---|---|---|
+| User | `id` | Int | Primary key; auto-increment |
+| User | `username` | String | Unique username |
+| User | `email` | String | Unique email address |
+| User | `passwordHash` | String | Hashed password |
+| User | `createdAt` | DateTime | Creation timestamp; defaults to now |
+| Post | `id` | Int | Primary key; auto-increment |
+| Post | `authorId` | Int | Foreign key referencing User |
+| Post | `title` | String | Post title |
+| Post | `body` | String | Post content |
+| Post | `vote` | Int | Vote count; defaults to 0 |
+| Post | `createdAt` | DateTime | Creation timestamp; defaults to now |
+| Comment | `id` | Int | Primary key; auto-increment |
+| Comment | `postId` | Int | Foreign key referencing Post |
+| Comment | `authorId` | Int | Foreign key referencing User |
+| Comment | `body` | String | Comment content |
+| Comment | `vote` | Int | Vote count; defaults to 0 |
+| Comment | `createdAt` | DateTime | Creation timestamp; defaults to now |
+| Summary | `id` | Int | Primary key; auto-increment |
+| Summary | `postId` | Int | Foreign key referencing Post |
+| Summary | `commentCount` | Int | Number of comments summarized |
+| Summary | `summary` | String | Generated summary text |
+| Summary | `createdAt` | DateTime | Creation timestamp; defaults to now |
+
+#### Sample Prisma Operation
+```
+const post = await prisma.post.create({
+  data: {
+    title: "Example Post",
+    body: "This is a sample post.",
+    author: {
+      connect: { id: 1 },
+    },
+  },
+});
+```
 
 ### zod
 
