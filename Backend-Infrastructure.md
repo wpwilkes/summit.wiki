@@ -114,6 +114,6 @@ The backend uses Zod to validate HTTP request data before passing it to applicat
 
 <img width="1500" height="580" alt="image" src="https://github.com/user-attachments/assets/01ec1e3c-f62d-4c3a-9b3e-e940fceba429" />
 
-# Visualizing The Backend Infrastructure 
+# Visualization 
 
 <img width="1289" height="2228" alt="image" src="https://github.com/user-attachments/assets/3c37e676-bb31-4f5a-8c47-83f63f73fa5d" />
