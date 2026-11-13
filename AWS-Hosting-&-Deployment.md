@@ -17,7 +17,8 @@ Summit is hosted on **Amazon Web Services (AWS)** using a single Amazon Lightsai
 | Version control | GitHub |
 | Continuous deployment | GitHub Actions |
 
-**Deployed URL:** https://18-227-153-233.sslip.io
+Deployed URL: https://18-227-153-233.sslip.io
+
 ---
 
 ## 2. Infrastructure Architecture
